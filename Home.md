@@ -5,7 +5,7 @@ The goals of Cer are, in short, to provide as much as possible for the future. I
 
 # University
 
-# Compiler
+# [Compiler](https://github.com/osamakawish/Cer/wiki/Compiler)
 
 # Operating System
 
