@@ -1,5 +1,7 @@
 # Compiler
 
+The purpose of Cer is to construct a universal language (UL) compiler. That is, Cer will hopefully act as both a markup language as well as a programming language. In addition, Cer will be usable for shell commands on the Cer OS, if that is also developed.
+
 ## Philosophy
 
 ### Values
