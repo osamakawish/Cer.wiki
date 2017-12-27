@@ -80,7 +80,7 @@ Notation: ``className[inputs] :: className { ...some code... }``.
 Multi-threading in Cer is completely straightforward. Say I want to computer two functions `f(1,2)` and `g('s',7)` in parallel. I would simply write:
 
 ```c++
-f(1,2) & g('s',7);
+f(1,2)? & g('s',7)?;
 ```
 
 In Cer, the `&` symbol is used for *simultaneous conjunction*, where the semicolon `;` is used for *sequential conjunction*. That is, the computation for `x & y` evaluates `x` and `y` simultaneously, whereas whereas `x;y;` is evaluated in sequence.
