@@ -63,14 +63,26 @@ For example:
 
 In the above code, we have `` `do@``, which uses the pointer class `do` in it. 
 
-## Classes
+## Types
 
-### Class Structure
+### Type Structure
 
-In Cer, *the class structure is not strictly a tree*.
+In Cer, *the type structure of types is not strictly a tree*. That is, we do not necessarily have subtypes and supertypes.
 
 ### Creating your own
 
 In Cer, we do not include any specific keyword for classes. Instead, class creation is treated like a function which returns itself.
 
 Notation: ``className[inputs] :: className { ...some code... }``.
+
+## Multi-threading
+
+Multi-threading in Cer is completely straightforward. Say I want to computer two functions `f(1,2)` and `g('s',7)` in parallel. I would simply write:
+
+```c++
+f(1,2) & g('s',7);
+```
+
+In Cer, the `&` symbol is used for *simultaneous conjunction*, where the semicolon `;` is used for *sequential conjunction*. That is, the computation for `x & y` evaluates `x` and `y` simultaneously, whereas whereas `x;y;` is evaluated in sequence.
+
+This notation becomes essential to keep multithreading simple.
