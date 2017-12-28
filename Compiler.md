@@ -15,9 +15,9 @@ The purpose of Cer is to construct a universal language (UL) compiler. That is, 
 
 ## Basics
 
-### Keywords
+### Built-ins/keywords
 
-Using any keywords in Cer is simple. A notation is kept for keyword usage only, in order to permit coders to create and use objects using the same name. The `` ` `` symbol is isolated for referencing keywords or builtin functions and classes.
+Using any built-in class, function, method, keyword, etc. in Cer is simple. A notation is kept for keyword usage only, in order to permit coders to create and use objects using the same name. There are two types of keywords in Cer: **system functions** and **program keywords**. System keywords use `$` in their notation while programming keywords use `` ` ``.
 
 ### Comments
 
@@ -26,6 +26,10 @@ Comments in Cer are denoted after and an underscore followed by a space, as foll
 ```c++
 _ This is a comment.
 ```
+
+### Program Structure
+
+The `$program` structure is what's called to run the program. In Cer, every program has type `logic2`, ie. binary logic. A program outputs `true` in Cer if and only if it does not contain an error. If it does, it outputs `false`. Every program can only have a single program instance.
 
 ### Logic
 
@@ -41,7 +45,60 @@ Default operator: multiplication
 
 ### Collections
 
-Default operator: union
+Default operator: addition
+
+Cer uses a few simple distinctions in collections and data structures from many other programming languages to keep things intuitive and simple.
+
+* Indices start at 1 in Cer.
+* Cer uses interval notation from mathematics in indexing ordered collections. 
+* All collections can have size restrictions
+* Size restrictions can be in interval ranges, or union of integer interval ranges.
+* Maps use colons in their notation.
+
+**Collections notation** Example:
+
+```c++
+
+```
+
+All collections use commas `,`, maps uses colons `:`..
+
+**Interval ranges** Example:
+
+```c++
+_ Variable size array of strings
+`array[`string] A = {"Hello"; ". "; "This "; "is a "; "program"; "."};
+$out: A(0:1] `endl; _ Hello
+$out: A[1] `endl; _ Hello
+$out: A(0:3] `endl; _ Hello. This 
+$out: A[1:3) `endl; _ . This 
+$out: A(1:4) `endl; _ . This 
+$out: A[:] `endl; _ Hello. This is a program.
+```
+
+As noted above, parentheses (`(` and `)`) are for non-inclusive indices, whereas brackets (`[` and `]`) are for inclusive indices. In other words:
+
+* `(a:b)` denotes an interval from `a` non-inclusive to `b` non-inclusive.
+* `(a:b]` denotes an interval from `a` non-inclusive to `b` inclusive.
+* `[a:b)` denotes an interval from `a` inclusive to `b` non-inclusive.
+* `[a:b]` denotes an interval from `a` inclusive to `b` inclusive.
+
+In Cer, collections have two different parameter types:
+
+* size (range of sizes)
+* type (`void` type for arbitrary type)
+
+Thus, size can be controlled in both collections that are not arrays as well as arrays themselves.
+
+Example:
+
+```c++
+`array[`int] A = {1; 2; 7; -5}; 
+`set[`char]|2| B = {'a', 'x', 'r'};
+`map[`char:`int]|3| C = {'s':1, 'd':-3, 'r':0};
+```
+
+Another thing to note is that 
 
 ### Loops
 
@@ -63,26 +120,34 @@ For example:
 
 In the above code, we have `` `do@``, which uses the pointer class `do` in it. 
 
-## Types
+## Classes
 
-### Type Structure
+### Class Structure
 
-In Cer, *the type structure of types is not strictly a tree*. That is, we do not necessarily have subtypes and supertypes.
+In Cer, *the class structure is not strictly a tree*. You may define classes as superclasses or as subclasses of another class. Declaring something as a superclass is generalizing the concept and only permits you to define functions and methods already contained on the class you are declaring a superclass of. Declaring something as a subclass of another class demands that you use all the functions of the class you are creating the subclass of.
+
+The following example creates the the following class structure: `A > B > C` (ie. `C` is the subclass of `B` which is the subclass of `A`). It does so in the following order, in order to capture both the idea of creating a subclass and a super class.
+
+1. Create class `B`.
+2. Create class `A`, superclass of class `B`.
+3. Create class `C`, subclass of class `B`.
+
+```c++
+`class B :: {
+
+};
+
+B << `class A :: {
+    
+};
+
+B >> `class C :: {
+
+}
+```
 
 ### Creating your own
 
 In Cer, we do not include any specific keyword for classes. Instead, class creation is treated like a function which returns itself.
 
 Notation: ``className[inputs] :: className { ...some code... }``.
-
-## Multi-threading
-
-Multi-threading in Cer is completely straightforward. Say I want to computer two functions `f(1,2)` and `g('s',7)` in parallel. I would simply write:
-
-```c++
-f(1,2)? & g('s',7)?;
-```
-
-In Cer, the `&` symbol is used for *simultaneous conjunction*, where the semicolon `;` is used for *sequential conjunction*. That is, the computation for `x & y` evaluates `x` and `y` simultaneously, whereas whereas `x;y;` is evaluated in sequence.
-
-This notation becomes essential to keep multithreading simple.
