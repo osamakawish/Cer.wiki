@@ -19,6 +19,29 @@ The purpose of Cer is to construct a universal language (UL) compiler. That is, 
 
 Using any built-in class, function, method, keyword, etc. in Cer is simple. A notation is kept for keyword usage only, in order to permit coders to create and use objects using the same name. There are two types of keywords in Cer: **system functions** and **program keywords**. System keywords use `$` in their notation while programming keywords use `` ` ``.
 
+The most basic ones are system inputs and outputs.
+
+Case by case inputting and outputting is done as follows:
+
+```c++
+`string input;
+$put> "output" `endl;
+$put< input;
+```
+
+> `` `string input `` denotes a `` `string `` type variable declaration called `input`.
+
+> `` `endl `` denotes a line ending.
+
+However, a simpler notation is kept for an easier interchange of inputs and outputs.
+
+```c++
+`string input;
+$put> "Input something: " <input> `endl;
+```
+
+In general, the `<` refers to an input while `>` denotes output. It's meant to be interpreted more easily as "pointing towards where it's putting stuff". The `$` is meant to denote "system". 
+
 ### Comments
 
 Comments in Cer are denoted after and an underscore followed by a space, as follows:
@@ -68,12 +91,12 @@ All collections use commas `,`, maps uses colons `:`..
 ```c++
 _ Variable size array of strings
 `array[`string] A = {"Hello"; ". "; "This "; "is a "; "program"; "."};
-$out: A(0:1] `endl; _ Hello
-$out: A[1] `endl; _ Hello
-$out: A(0:3] `endl; _ Hello. This 
-$out: A[1:3) `endl; _ . This 
-$out: A(1:4) `endl; _ . This 
-$out: A[:] `endl; _ Hello. This is a program.
+$put> A(0:1] `endl; _ Hello
+$put> A[1] `endl; _ Hello
+$put> A(0:3] `endl; _ Hello. This 
+$put> A[1:3) `endl; _ . This 
+$put> A(1:4) `endl; _ . This 
+$put> A[:] `endl; _ Hello. This is a program.
 ```
 
 As noted above, parentheses (`(` and `)`) are for non-inclusive indices, whereas brackets (`[` and `]`) are for inclusive indices. In other words:
