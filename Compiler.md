@@ -117,9 +117,11 @@ Example:
 
 ```c++
 `array[`int] A = {1; 2; 7; -5}; 
-`set[`char]|2| B = {'a', 'x', 'r'};
-`map[`char:`int]|3| C = {'s':1, 'd':-3, 'r':0};
+`set[`char] B|3| = {'a', 'x', 'r'};
+`map[`char:`int] C|3| = {'s':1, 'd':-3, 'r':0};
 ```
+
+The reason for stating the size range next to the variable is 
 
 Another thing to note is that 
 
@@ -169,8 +171,25 @@ B >> `class C :: {
 }
 ```
 
+> `B <<` declares B as a superclass.
+
+> `B >>` declares B as a subclass.
+
+> `::` is used for assigning definitions.
+
+> The curly brackets `{` and `}` are for declaring scopes, in addition to collection.
+
 ### Creating your own
 
 In Cer, we do not include any specific keyword for classes. Instead, class creation is treated like a function which returns itself.
 
 Notation: ``className[inputs] :: className { ...some code... }``.
+
+## The diectional operator `:`
+
+The **directional operator** `:` has a variety of functions, depending on context. It is generally read as "to".
+
+* Setter (in maps, variables, functions, etc.)
+* Class Conversions
+* Definitions
+
