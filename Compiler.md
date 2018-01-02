@@ -15,6 +15,12 @@ The purpose of Cer is to construct a universal language (UL) compiler. That is, 
 
 ## Basics
 
+### Code and text
+
+Since Cer is meant to be multipurpose, we need to have notation for both text and code. The text allows use to create websites, while code allows us to manipulate our texts and images however we feel.
+
+Thus, in Cer, the text is given priority for simplicity. Code is inserted inside a **code scope**, which is defined by anything written between `` { `` and `` } ``. 
+
 ### Built-ins/keywords
 
 Using any built-in class, function, method, keyword, etc. in Cer is simple. A notation is kept for keyword usage only, in order to permit coders to create and use objects using the same name. There are two types of keywords in Cer: **system functions** and **program keywords**. System keywords use `$` in their notation while programming keywords use `` ` ``.
@@ -24,9 +30,11 @@ The most basic ones are system inputs and outputs.
 Case by case inputting and outputting is done as follows:
 
 ```c++
+{ 
 `string input;
 $put> "output" `endl;
 $put< input;
+}
 ```
 
 > `` `string input `` denotes a `` `string `` type variable declaration called `input`.
@@ -121,9 +129,9 @@ Example:
 `map[`char:`int] C|3| = {'s':1, 'd':-3, 'r':0};
 ```
 
-The reason for stating the size range next to the variable is 
+The reason for stating the size range next to the variable is that the size restriction is a property of the variable specifically. The collection type (`array`, `set`, `map`) is a property of both the variable and the object stored.
 
-Another thing to note is that 
+Another thing to note is that semicolons `;` are used for ordered collections, commas `,` for unordered collections, and colons `:` for maps. 
 
 ### Loops
 
@@ -175,7 +183,7 @@ B >> `class C :: {
 
 > `B >>` declares B as a subclass.
 
-> `::` is used for assigning definitions.
+> `::` is used for assigning unchangeable definitions.
 
 > The curly brackets `{` and `}` are for declaring scopes, in addition to collection.
 
