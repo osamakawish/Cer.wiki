@@ -201,3 +201,5 @@ The **directional operator** `:` has a variety of functions, depending on contex
 * Class Conversions
 * Definitions
 
+## Descriptives
+
